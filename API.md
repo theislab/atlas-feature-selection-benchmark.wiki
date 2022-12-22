@@ -23,8 +23,10 @@ These files contain **ONLY** the following:
 - `adata.X` containing raw counts
 - `adata.obs["Batch"]` containing batch labels for each cell
 - `adata.obs["Label"]` containing annotation labels for each cell
+- `adata.uns["Species"] containing the species of the dataset
 
-This script also performs minimal filtering of the dataset, removing cells with less than 100 counts or 100 expressed features and features with zero counts.
+This script also performs minimal filtering of the dataset, removing cells with less than 100 counts or 100 expressed features and features with zero counts (in the reference).
+Labels with fewer than 20 cells in the reference are also removed.
 The output of this step is the input to both the feature selection methods and the integration steps.
 
 # Methods
