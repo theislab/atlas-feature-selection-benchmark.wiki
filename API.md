@@ -23,7 +23,7 @@ These files contain **ONLY** the following:
 - `adata.X` containing raw counts
 - `adata.obs["Batch"]` containing batch labels for each cell
 - `adata.obs["Label"]` containing annotation labels for each cell
-- `adata.uns["Species"] containing the species of the dataset
+- `adata.uns["Species"]` containing the species of the dataset
 
 This script also performs minimal filtering of the dataset, removing cells with less than 100 counts or 100 expressed features and features with zero counts (in the reference).
 Labels with fewer than 20 cells in the reference are also removed.
@@ -47,9 +47,9 @@ The **scVI** integration step takes the reference dataset from the preparation s
 - `adata.obs["Label"]` containing annotation labels for each cell
 - `adata.var` subset to only the selected features
 - `adata.obsm["X_pca"]` containing a PCA of the unintegrated data
-- `adata.obsm["X_umap_unintegrated"] containing a UMAP of the unintegrated data
-- `adata.obsm["X_emb"] containing the integrated embedding
-- `adata.obsm["X_umap"] containing the integrated UMAP
+- `adata.obsm["X_umap_unintegrated"]` containing a UMAP of the unintegrated data
+- `adata.obsm["X_emb"]` containing the integrated embedding
+- `adata.obsm["X_umap"]` containing the integrated UMAP
 -  Additional `adata.obs` and `adata.uns` fields added by **scVI**
 
 PNG files showing plots of the unintegrated and integrated UMAPs coloured by batch and label are also produced.
@@ -58,9 +58,9 @@ PNG files showing plots of the unintegrated and integrated UMAPs coloured by bat
 
 The **scVI** integration step takes the integrated **scVI** model and produces a directory containing the **scVI** model and a `.h5ad` file with the following fields **IN ADDITION** to those from **scVI**:
 
-- `adata.obs["ReferenceLabel"] containing the labels used in training the **scANVI** model
-- `adata.obsm["X_scVI"] containing the integrated **scVI** embedding
-- `adata.obsm["X_umap_scVI"] containing the integrated **scVI** UMAP
+- `adata.obs["ReferenceLabel"]` containing the labels used in training the **scANVI** model
+- `adata.obsm["X_scVI"]` containing the integrated **scVI** embedding
+- `adata.obsm["X_umap_scVI"]` containing the integrated **scVI** UMAP
 
 ## Query mapping
 
