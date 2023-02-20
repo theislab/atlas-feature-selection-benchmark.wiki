@@ -23,10 +23,12 @@ These files contain **ONLY** the following:
 - `adata.X` containing raw counts
 - `adata.obs["Batch"]` containing batch labels for each cell
 - `adata.obs["Label"]` containing annotation labels for each cell
+- `adata.obs["Unseen"]` containing unseen population labels for each cell
 - `adata.uns["Species"]` containing the species of the dataset
 
 This script also performs minimal filtering of the dataset, removing cells with less than 100 counts or 100 expressed features and features with zero counts (in the reference).
-Labels with fewer than 20 cells in the reference are also removed.
+Labels with fewer than 20 cells are also removed from both the reference and the query.
+The query cannot contain labels not present in the reference unless they are explicitly marked as unseen populations.
 The output of this step is the input to both the feature selection methods and the integration steps.
 
 # Methods
@@ -45,6 +47,7 @@ The **scVI** integration step takes the reference dataset from the preparation s
 - `adata.X` containing raw counts
 - `adata.obs["Batch"]` containing batch labels for each cell
 - `adata.obs["Label"]` containing annotation labels for each cell
+- `adata.obs["Unseen"]` containing unseen population labels for each cell
 - `adata.var` subset to only the selected features
 - `adata.obsm["X_pca"]` containing a PCA of the unintegrated data
 - `adata.obsm["X_umap_unintegrated"]` containing a UMAP of the unintegrated data
@@ -56,7 +59,7 @@ PNG files showing plots of the unintegrated and integrated UMAPs coloured by bat
 
 ### **scANVI**
 
-The **scVI** integration step takes the integrated **scVI** model and produces a directory containing the **scVI** model and a `.h5ad` file with the following fields **IN ADDITION** to those from **scVI**:
+The **scANVI** integration step takes the integrated **scVI** model and produces a directory containing the **scANVI** model and a `.h5ad` file with the following fields **IN ADDITION** to those from **scVI**:
 
 - `adata.obs["ReferenceLabel"]` containing the labels used in training the **scANVI** model
 - `adata.obsm["X_scVI"]` containing the integrated **scVI** embedding
@@ -66,7 +69,7 @@ The **scVI** integration step takes the integrated **scVI** model and produces a
 
 The query mapping steps take the reference model from **scVI** or **scANVI** and produce a directory containing the corresponding query model and a `.h5ad` file with the same structure as the integration steps. **NOTE** that the embeddings here only contain the query data **NOT** the reference.
 
-Similar plots to the integration steps are also produced, with an additional panel showing the dataset (reference/query).
+Similar plots to the integration steps are also produced, with additional panels showing the dataset (reference/query) and unseen population label.
 
 # Metrics
 
