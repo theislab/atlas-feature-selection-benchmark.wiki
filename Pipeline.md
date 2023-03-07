@@ -20,14 +20,11 @@ We include both scVI and scANVI to assess the effect of considering cell labels 
 Both methods are available in the [scvi-tools](https://scvi-tools.org/) package.
 
 Once we have an integrated embedding the corresponding query is mapped onto the reference.
-Cell labels are then transferred from the reference to the query by training (and optimising) a [LightGBM](https://lightgbm.readthedocs.io/en/v3.3.2/0) model on the integrated dimensions.
+Cell labels are then transferred from the reference to the query by training a classification model on the integrated dimensions.
 
 Two types of metrics are used to evaluate performance.
 The integration metrics assess the integrated embedding of the reference and its ability to remove batch effects while conserving biological variation.
 The classification metrics assess the transfer of labels from the reference to the query and whether cells in the query are correctly labelled.
+The mapping metrics assess how well the query is mapped to the reference and the unseen metrics assess how well unseen populations in the query are retained.
 
 Once all the metrics are computed they are combined and a report is produced displaying the results.
-
-The image below shows more detail of the pipeline after running it on a minimal test set of datasets, methods and metrics.
-
-![pipeline_dag](https://user-images.githubusercontent.com/6869320/189879825-cbddb8e6-a623-44dd-b75e-559d54083137.png)
