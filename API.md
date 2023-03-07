@@ -20,7 +20,7 @@ The saved `.h5ad` file can contain any other information (embeddings, other `.ob
 The dataset preparation step produces two `.h5ad` files, one containing the reference subset and one containing the query subset (split according to the provided query batches).
 These files contain **ONLY** the following:
 
-- `adata.X` containing raw counts
+- `adata.X` a sparse matrix containing raw counts
 - `adata.obs["Batch"]` containing batch labels for each cell
 - `adata.obs["Label"]` containing annotation labels for each cell
 - `adata.obs["Unseen"]` containing unseen population labels for each cell
@@ -44,17 +44,14 @@ Other columns containing information from the method are allowed but will not be
 
 The **scVI** integration step takes the reference dataset from the preparation step and produces a directory containing the **scVI** model and a `.h5ad` file with the following structure:
 
-- `adata.X` containing raw counts
 - `adata.obs["Batch"]` containing batch labels for each cell
 - `adata.obs["Label"]` containing annotation labels for each cell
 - `adata.obs["Unseen"]` containing unseen population labels for each cell
-- `adata.var` subset to only the selected features
-- `adata.obsm["X_pca"]` containing a PCA of the unintegrated data
-- `adata.obsm["X_umap_unintegrated"]` containing a UMAP of the unintegrated data
 - `adata.obsm["X_emb"]` containing the integrated embedding
-- `adata.obsm["X_umap"]` containing the integrated UMAP
--  Additional `adata.obs` and `adata.uns` fields added by **scVI**
 
+Note that the integration output **does not contain any expression data**.
+This is to save disk space by not duplicating data.
+If a metric or another stage requires expression data it needs to accept both the integration output and the prepared dataset as input.
 PNG files showing plots of the unintegrated and integrated UMAPs coloured by batch and label are also produced.
 
 ### **scANVI**
@@ -62,8 +59,6 @@ PNG files showing plots of the unintegrated and integrated UMAPs coloured by bat
 The **scANVI** integration step takes the integrated **scVI** model and produces a directory containing the **scANVI** model and a `.h5ad` file with the following fields **IN ADDITION** to those from **scVI**:
 
 - `adata.obs["ReferenceLabel"]` containing the labels used in training the **scANVI** model
-- `adata.obsm["X_scVI"]` containing the integrated **scVI** embedding
-- `adata.obsm["X_umap_scVI"]` containing the integrated **scVI** UMAP
 
 ## Query mapping
 
@@ -71,13 +66,25 @@ The query mapping steps take the reference model from **scVI** or **scANVI** and
 
 Similar plots to the integration steps are also produced, with additional panels showing the dataset (reference/query) and unseen population label.
 
+## Label prediction
+
+The label prediction step takes the output of the integration step, trains a classifier on the integrated embedding and predicts labels for the mapped dataset.
+The output is a TSV file with the following columns for each query cell:
+
+- `ID` containing a unique cell ID
+- `Label` containing the ground truth cell label
+- `Unseen` containing unseen population labels for each cell
+- `PredLabel` containing the predicted cell label
+- `MaxProb` containing the probability for the predicted label
+- `Prob_{label}` columns containing the probability for each label in the reference dataset
+
 # Metrics
 
-The metrics scripts take the `.h5ad` file produced by either the integration or mapping steps (depending on the type of metric) and produce a TSV file with a **SINGLE ROW** and the following columns:
+The metrics scripts take the `.h5ad` file produced by either the integration, mapping or label prediction steps (depending on the type of metric) and produce a TSV file with a **SINGLE ROW** and the following columns:
 
 - `Dataset` containing the name of the dataset that was evaluated
 - `Method` containing the name of the feature selection method that was evaluated
 - `Integration` containing the name of integration that was evaluated (`"scVI"` or `"scANVI"`)
-- `Type` containing the type of the metric (`"Integration"` or `"Classification"`)
+- `Type` containing the type of the metric (eg. `"Integration"`, `"Classification"` etc.)
 - `Metric` containing the name of the metric
 - `Value` containing the calculated metric score. If necessary, scores should be adjusted so that 1 is the best possible score and 0 is the worst possible score.
