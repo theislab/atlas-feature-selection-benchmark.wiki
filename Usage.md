@@ -31,6 +31,13 @@ Parts of the pipeline are computationally intensive and, for real datasets, need
 Thankfully, when provided with a suitable configuration file, **Nextflow** can take care of scheduling and submitting jobs for us.
 An example configuration for the HMGU Slurm cluster is provided in `conf/` but you should also refer to the [Nextflow configuration documentation](https://www.nextflow.io/docs/latest/config.html) when creating a file for your system.
 
+> **NOTE**
+>
+> The example profile configuration contains labels for defining resource levels, **however** because NextFlow does not allow these to be combined with adaptive resources based on input size they are not used for most processes.
+> Instead we define adaptive memory requirements in the process definitions.
+> To modify these you will need to edit the workflow files.
+> We recognise this setup is less transferrable but it was the best compromise for our computing environment.
+
 ## `-params-file`
 
 For use during development the default pipeline contains only a small subset of datasets, methods and metrics.
